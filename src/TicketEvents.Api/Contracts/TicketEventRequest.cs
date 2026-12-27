@@ -15,11 +15,16 @@ public sealed class TicketEventRequest : IValidatableObject
 
     public string? CustomerId { get; init; }
 
+    // Type and Status are strings because the JSON enum converter accepts lists such as "Open, InProgress".
     [Required]
-    public EventType? Type { get; init; }
+    [AllowedValues(nameof(EventType.Created), nameof(EventType.StatusChanged),
+        ErrorMessage = "Type must be Created or StatusChanged.")]
+    public string Type { get; init; } = null!;
 
     [Required]
-    public TicketStatus? Status { get; init; }
+    [AllowedValues(nameof(TicketStatus.Open), nameof(TicketStatus.InProgress), nameof(TicketStatus.Resolved),
+        ErrorMessage = "Status must be Open, InProgress or Resolved.")]
+    public string Status { get; init; } = null!;
 
     public string? Subject { get; init; }
 
@@ -33,16 +38,16 @@ public sealed class TicketEventRequest : IValidatableObject
             yield return new ValidationResult(
                 "OccurredAt must include a time zone, for example 2026-10-20T10:30:00Z.", [nameof(OccurredAt)]);
 
-        if (Type == EventType.Created)
+        if (Type == nameof(EventType.Created))
         {
-            if (Status != TicketStatus.Open)
+            if (Status != nameof(TicketStatus.Open))
                 yield return new ValidationResult("A Created event must have status Open.", [nameof(Status)]);
             if (string.IsNullOrWhiteSpace(CustomerId))
                 yield return new ValidationResult("A Created event must have a customerId.", [nameof(CustomerId)]);
             if (string.IsNullOrWhiteSpace(Subject))
                 yield return new ValidationResult("A Created event must have a subject.", [nameof(Subject)]);
         }
-        else if (Status == TicketStatus.Open)
+        else if (Status == nameof(TicketStatus.Open))
         {
             yield return new ValidationResult(
                 "A StatusChanged event must have status InProgress or Resolved.", [nameof(Status)]);

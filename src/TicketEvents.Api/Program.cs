@@ -1,4 +1,3 @@
-using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using TicketEvents.Api.Data;
@@ -6,8 +5,7 @@ using TicketEvents.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllers().AddJsonOptions(options =>
-    options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter(allowIntegerValues: false)));
+builder.Services.AddControllers();
 builder.Services.AddScoped<TicketEventService>();
 builder.Services.AddDbContext<AppDbContext>(options => options
     .UseSqlite(builder.Configuration.GetConnectionString("Tickets")

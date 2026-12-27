@@ -1,6 +1,6 @@
 namespace TicketEvents.Api.Data;
 
-public enum TicketStatus
+internal enum TicketStatus
 {
     Open,
     InProgress,

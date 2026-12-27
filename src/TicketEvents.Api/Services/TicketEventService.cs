@@ -18,8 +18,8 @@ public sealed class TicketEventService(AppDbContext db, ILogger<TicketEventServi
 
     private async Task<EventResult> ApplyAsync(TicketEventRequest request, CancellationToken ct)
     {
-        var type = request.Type!.Value;
-        var status = request.Status!.Value;
+        var type = Enum.Parse<EventType>(request.Type);
+        var status = Enum.Parse<TicketStatus>(request.Status);
         var occurredAt = new DateTimeOffset(request.OccurredAt!.Value.ToUniversalTime());
 
         // SQLite opens this with BEGIN IMMEDIATE, so writers run one at a time.

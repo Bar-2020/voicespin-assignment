@@ -58,6 +58,7 @@ public sealed class TicketEventsTests : IDisposable
     [InlineData("StatusChanged", "status", "Closed")]
     [InlineData("StatusChanged", "status", "Open")]
     [InlineData("StatusChanged", "status", 1)]
+    [InlineData("StatusChanged", "status", "Open, InProgress")]
     public async Task Invalid_event_is_rejected_and_not_saved(string type, string field, object? value)
     {
         await PostAsync(Created("evt-1"));
