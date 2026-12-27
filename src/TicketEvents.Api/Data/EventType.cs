@@ -1,6 +1,6 @@
 namespace TicketEvents.Api.Data;
 
-internal enum EventType
+public enum EventType
 {
     Created,
     StatusChanged
