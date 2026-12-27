@@ -1,0 +1,60 @@
+# Send in order. To start over, stop the API and delete src/TicketEvents.Api/tickets.db*
+@host = http://localhost:5039
+
+### 1. Create a ticket -> 200 Processed
+POST {{host}}/api/ticket-events
+Content-Type: application/json
+
+{
+  "eventId": "evt-1001",
+  "ticketId": "T-501",
+  "customerId": "C-100",
+  "type": "Created",
+  "status": "Open",
+  "subject": "Customer cannot log in",
+  "occurredAt": "2026-10-20T10:30:00Z"
+}
+
+### 2. The same event again -> 200 Duplicate, nothing changes
+POST {{host}}/api/ticket-events
+Content-Type: application/json
+
+{
+  "eventId": "evt-1001",
+  "ticketId": "T-501",
+  "customerId": "C-100",
+  "type": "Created",
+  "status": "Open",
+  "subject": "Customer cannot log in",
+  "occurredAt": "2026-10-20T10:30:00Z"
+}
+
+### 3. Change the status -> 200 Processed
+POST {{host}}/api/ticket-events
+Content-Type: application/json
+
+{
+  "eventId": "evt-1002",
+  "ticketId": "T-501",
+  "type": "StatusChanged",
+  "status": "InProgress",
+  "occurredAt": "2026-10-20T11:00:00Z"
+}
+
+### 4. Invalid status -> 400
+POST {{host}}/api/ticket-events
+Content-Type: application/json
+
+{
+  "eventId": "evt-1003",
+  "ticketId": "T-501",
+  "type": "StatusChanged",
+  "status": "Closed",
+  "occurredAt": "2026-10-20T11:30:00Z"
+}
+
+### 5. Get the ticket -> InProgress, updated at 11:00
+GET {{host}}/api/tickets/T-501
+
+### 6. Unknown ticket -> 404
+GET {{host}}/api/tickets/T-999
